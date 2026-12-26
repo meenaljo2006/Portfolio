@@ -1,11 +1,61 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import StudioHeader from './components/StudioHeader'
 import StudyRoom from './components/StudyRoom'
+import Magazine from './components/Magazine'
 import './App.css'
+
 
 function App() {
   const [page, setPage] = useState(null)
   const isOpen = page !== null
+
+  const mainRef = useRef(null)
+  const [camera, setCamera] = useState(null)
+  const indexPage = 'Inside this edition.'
+
+  function openPage(nextPage) {
+    if (camera) return
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    const viewport = mainRef.current?.querySelector('.room-viewport')
+    const scene = mainRef.current?.querySelector('.room-scene')
+
+    if (nextPage !== indexPage || reduceMotion || !viewport || !scene) {
+      setPage(nextPage)
+      return
+    }
+
+    viewport.scrollIntoView({ block: 'center', behavior: 'instant' })
+
+    const view = viewport.getBoundingClientRect()
+    const room = scene.getBoundingClientRect()
+
+    // Blue book ka center, poori room image ke relative
+    const bookX = room.left + room.width * 0.80
+    const bookY = room.top + room.height * 0.67
+
+    setCamera({
+      '--book-dx': `${view.left + view.width / 2 - bookX}px`,
+      '--book-dy': `${view.top + view.height / 2 - bookY}px`,
+      '--book-scale': Math.max(1, (view.width * 0.66) / (room.width * 0.17)),
+    })
+  }
+
+  function closeMagazine() {
+    setCamera(null)
+    setPage(null)
+  }
+
+  function finishZoom(event) {
+    if (event.animationName !== 'zoom-to-book' || !camera) return
+
+    setCamera(null)
+    setPage(indexPage)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
 
   const previews = {
     'Inside this edition.': 'About me · Projects · Learnings',
@@ -19,18 +69,28 @@ function App() {
   return (
     <>
       <StudioHeader
-        isOpen={isOpen}
-        onToggle={() => setPage(isOpen ? null : 'Inside this edition.')}
+        isOpen={isOpen || Boolean(camera)}
+        onToggle={() => {
+          if (isOpen || camera) closeMagazine()
+          else openPage(indexPage)
+        }}
       />
 
-      <main>
-        {!isOpen && <StudyRoom onSelect={setPage} />}
+      <main
+        ref={mainRef}
+        className={camera ? 'zooming-to-book' : undefined}
+        style={camera ?? undefined}
+        onAnimationEnd={finishZoom}
+      >
+        {!isOpen && <StudyRoom onSelect={openPage} />}
 
         <section id="magazine-preview" hidden={!isOpen}>
-          <h1>{page}</h1>
-          <p>{previews[page]}</p>
+          {isOpen && (
+            <Magazine page={page} onSelect={setPage} previews={previews} />
+          )}
         </section>
       </main>
+
       {!isOpen && (
         <footer className="studio-footer">
           <div className="studio-footer-inner">

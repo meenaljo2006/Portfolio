@@ -173,7 +173,6 @@
   box-shadow: -7px 0 currentColor, 7px 0 currentColor;
 }
 
-/* The viewport scrolls when zoomed. The zoom controls stay outside it. */
 .study-room {
   width: min(100%, 1100px);
   justify-self: center;
@@ -200,7 +199,6 @@
   user-select: none;
 }
 
-/* Mouse panning is only available above 100% zoom. */
 .room-viewport[data-zoomed="true"] {
   cursor: grab;
 }
@@ -221,15 +219,15 @@
 .room-scene img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   pointer-events: none;
 }
 
 .room-portrait {
   position: absolute;
-  left: 37.68%;
+  left: 36.1%;
   top: 15.78%;
-  width: 11.85%;
+  width: 13.48%;
   height: 16.4%;
   transform: skewY(-5.3deg);
   transform-origin: top left;
@@ -371,11 +369,40 @@
   .study-description { font-size: 15px; }
   .room-list { grid-template-columns: minmax(0, 1fr); }
 
-  /* Avoid covering the magazine hotspot on a small screen. */
   .room-zoom { right: 6px; top: 6px; bottom: auto; }
   .room-zoom button { width: 40px; height: 40px; font-size: 20px; }
 
   .studio-header { padding-inline: 16px; gap: 8px; }
   .studio-logo { font-size: 25px; }
   .magazine-button { font-size: 12px; padding: 10px; gap: 8px; }
+}
+
+.zooming-to-book .study-spread {
+  pointer-events: none;
+}
+
+.zooming-to-book .room-scene {
+  transform-origin: 80% 67%;
+  animation: zoom-to-book 850ms cubic-bezier(.42, 0, .2, 1) both;
+}
+
+.zooming-to-book .room-pin,
+.zooming-to-book .room-zoom,
+.zooming-to-book .room-list,
+.zooming-to-book .study-intro {
+  animation: fade-room-details 250ms ease-out both;
+}
+
+@keyframes fade-room-details {
+  to { opacity: 0; }
+}
+
+@keyframes zoom-to-book {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(var(--book-dx), var(--book-dy))
+      scale(var(--book-scale));
+  }
 }

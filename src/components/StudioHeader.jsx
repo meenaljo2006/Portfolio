@@ -14,7 +14,7 @@ function StudioHeader({ isOpen, onToggle }) {
         aria-expanded={isOpen}
         aria-controls="magazine-preview"
       >
-        {isOpen ? 'Close magazine' : 'Open magazine'}
+        {isOpen ? '← Back to study' : 'Open magazine'}
         <span className="book-icon" aria-hidden="true" />
       </button>
     </header>

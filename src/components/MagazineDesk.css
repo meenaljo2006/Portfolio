@@ -1,0 +1,380 @@
+#root:has(#magazine-preview:not([hidden])) {
+  --desk-ink: #1d3046;
+  min-height: 100svh;
+  background: #42291c;
+}
+
+#root:has(#magazine-preview:not([hidden])) > main {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: none;
+}
+
+#root:has(#magazine-preview:not([hidden])) .studio-header {
+  display: block;
+  position: absolute;
+  inset: 18px auto auto clamp(16px, 2.6vw, 48px);
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  width: max-content;
+  min-height: 0;
+  height: auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#root:has(#magazine-preview:not([hidden])) .studio-header > :not(button),
+#root:has(#magazine-preview:not([hidden])) .studio-header .book-icon {
+  display: none;
+}
+
+#root:has(#magazine-preview:not([hidden])) .studio-header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 16px;
+  background: #172333ed;
+  color: #fcf5e5;
+  border: 1px solid #fef6df4a;
+  box-shadow: 0 3px 14px #20120555;
+  border-radius: 999px;
+  font: 500 14px/1.25 var(--font-body, Arial, sans-serif);
+  cursor: pointer;
+}
+
+#root:has(#magazine-preview:not([hidden])) .studio-header button:hover {
+  background: #283d55;
+}
+
+#root:has(#magazine-preview:not([hidden])) .studio-header button:focus-visible {
+  outline: 2px solid #fff6df;
+  outline-offset: 4px;
+}
+
+#magazine-preview:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(84px, 11svh, 124px) 0 clamp(56px, 8svh, 92px);
+  background:
+    radial-gradient(ellipse at 48% 45%, transparent 40%, #180e0980 116%),
+    #51311e url('../assets/magazine-desk.webp') center / cover no-repeat;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+#magazine-preview .magazine-reader {
+  width: min(78vw, 123svh, 1130px);
+  margin: 0;
+  color: var(--desk-ink);
+  text-align: left;
+  transform: rotate(-1.15deg);
+}
+
+#magazine-preview .magazine-spread {
+  --rim: clamp(7px, .8vw, 13px);
+  isolation: isolate;
+  perspective: 2100px;
+}
+
+#magazine-preview .magazine-spread::before,
+#magazine-preview .magazine-spread::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#magazine-preview .magazine-spread::before {
+  inset: -4px calc(-1 * var(--rim)) calc(-1.4 * var(--rim));
+  border-radius: 9px 9px 13px 13px;
+  background: linear-gradient(90deg, #182e60 0%, #254178 46%, #101831 50%, #263d75 54%, #1a2e5a 98%);
+  box-shadow:
+    inset 0 1px 0 #7787a5,
+    inset 0 -4px 0 #0d1934,
+    0 3px 1px #110d0b99,
+    0 11px 18px -5px #190d08b8,
+    3px 25px 38px -12px #180d07ae,
+    5px 42px 70px -20px #12090580;
+}
+
+#magazine-preview .magazine-spread::after {
+  inset: 2px -6px -9px;
+  border-radius: 5px 5px 9px 9px;
+  background:
+    linear-gradient(90deg, #795c44a8, transparent 3%, transparent 42%, #6b4729a1 49%, #553921da 50%, #7955368a 51%, transparent 58%, transparent 97%, #74553d99),
+    repeating-linear-gradient(0deg, #bc9b77 0 1px, #f1dfc1 1px 3px, #dbc5a1 3px 4px);
+  box-shadow: 0 2px 2px #0b101c70;
+}
+
+/* Reveal the binding only once the front cover starts moving. */
+#magazine-preview .opening-cover .magazine-spread::before,
+#magazine-preview .opening-cover .magazine-spread::after {
+  animation: desk-binding var(--turn-time) ease-in-out both;
+}
+
+@keyframes desk-binding {
+  0%, 46% { opacity: 0; }
+  76%, 100% { opacity: 1; }
+}
+
+#magazine-preview .magazine-left,
+#magazine-preview .magazine-right {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(440px, 67svh, 700px);
+  padding: clamp(24px, 4.4svh, 54px) clamp(26px, 3.25vw, 58px);
+  color: var(--desk-ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#magazine-preview .magazine-left {
+  gap: clamp(14px, 2.6svh, 28px);
+  background:
+    radial-gradient(ellipse at 20% 8%, #fffef6bb, transparent 65%),
+    linear-gradient(90deg, #e0ccaa 0%, #f5e8d0 2%, #fffcf2 9%, #fcf4e3 71%,
+      #fff3df 83%, #efe0c8 90%, #d7bfa0 95%, #b09371 98%, #6b4c36 100%);
+  clip-path: polygon(0 1.9%, 1% 1.2%, 9% .6%, 21% .2%, 36% 0, 55% .15%,
+    73% .5%, 86% 1.2%, 94% 2.1%, 100% 3.2%, 100% 99%, 96% 98%, 87% 97.6%,
+    71% 97.8%, 54% 98.7%, 37% 99.6%, 21% 100%, 7% 99.9%, 1% 99.3%, 0 98.8%);
+}
+
+#magazine-preview .magazine-right {
+  padding-left: clamp(32px, 4.3vw, 74px);
+  gap: clamp(12px, 2.3svh, 28px);
+  background:
+    radial-gradient(ellipse at 82% 24%, #fffdf398, transparent 65%),
+    linear-gradient(90deg, #69482e 0%, #a2815e 1.3%, #dcc4a1 4%, #f4e6ce 8%,
+      #fff7e7 16%, #fbf3e2 78%, #f8e9d1 95%, #e1c9a3 100%);
+  clip-path: polygon(0 3.2%, 6% 2.1%, 14% 1.2%, 27% .5%, 45% .15%, 64% 0,
+    79% .2%, 91% .6%, 99% 1.2%, 100% 1.9%, 100% 98.8%, 99% 99.3%, 93% 99.9%,
+    79% 100%, 63% 99.6%, 46% 98.7%, 29% 97.8%, 13% 97.6%, 4% 98%, 0 99%);
+}
+
+#magazine-preview .magazine-left::after,
+#magazine-preview .magazine-right::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 0 auto;
+  width: 16%;
+  background: linear-gradient(90deg, transparent, #ffffff4a 24%, transparent 48%, #5d371a14 76%, #3a24195e 100%);
+}
+
+#magazine-preview .magazine-right::after {
+  inset: 0 auto 0 0;
+  transform: scaleX(-1);
+}
+
+#magazine-preview .magazine-reader .magazine-left .magazine-title,
+#magazine-preview .magazine-reader .magazine-right h1,
+#magazine-preview .magazine-reader .magazine-cover .magazine-title {
+  margin: 0;
+  max-width: none;
+  color: var(--desk-ink);
+  font-family: var(--font-heading, Georgia, 'Times New Roman', serif);
+  font-size: clamp(30px, min(3.6vw, 5.7svh), 56px);
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+#magazine-preview .magazine-reader .magazine-right h1 {
+  font-size: clamp(28px, min(3.1vw, 5.3svh), 48px);
+  text-align: left;
+  text-wrap: balance;
+}
+
+#magazine-preview .magazine-reader .magazine-edition {
+  margin: 10px 0 0;
+  color: #86502d;
+  font: 500 clamp(9px, .8vw, 12px)/1.4 var(--font-body, Arial, sans-serif);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+#magazine-preview .magazine-left img {
+  width: min(79%, 30svh, 265px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border: clamp(5px, .6vw, 10px) solid #fffcf4;
+  outline: 1px solid #d4c4aa;
+  box-shadow: 0 3px 5px #52361724, 0 10px 16px -9px #39260f5c;
+  transform: rotate(-2deg);
+}
+
+#magazine-preview .magazine-reader .magazine-copy {
+  margin: 0;
+  color: #374455;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.65;
+  text-align: left;
+}
+
+#magazine-preview .magazine-contents {
+  display: grid;
+  align-content: center;
+  flex: 1 0 auto;
+}
+
+#magazine-preview .magazine-contents button {
+  gap: 12px;
+  padding: clamp(10px, 1.6svh, 17px) 0;
+  min-height: 44px;
+  border-bottom: 1px solid #92683d42;
+  color: var(--desk-ink);
+  font-size: clamp(18px, min(1.8vw, 3.3svh), 28px);
+  line-height: 1.2;
+}
+
+#magazine-preview .magazine-contents button span:last-child {
+  color: #82522e;
+  font-size: .68em;
+  font-variant-numeric: tabular-nums;
+}
+
+#magazine-preview .magazine-contents button:enabled:hover,
+#magazine-preview .magazine-nav button:enabled:hover {
+  color: #89471f;
+}
+
+#magazine-preview .magazine-contents button:enabled:hover span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+#magazine-preview .magazine-nav {
+  gap: 6px;
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+#magazine-preview .magazine-nav button:disabled:not(:last-child),
+#magazine-preview .magazine-nav button:last-child:disabled {
+  opacity: .44;
+}
+
+#magazine-preview .magazine-contents + .magazine-nav button:not(:last-child) {
+  visibility: hidden;
+}
+
+#magazine-preview .magazine-nav button:enabled {
+  color: var(--desk-ink);
+}
+
+#magazine-preview .magazine-reader .magazine-cover .magazine-title {
+  color: #fff6e3;
+  text-shadow: 0 1px 1px #0a1739;
+}
+
+#magazine-preview .magazine-cover .magazine-edition {
+  color: #f0c292;
+}
+
+#magazine-preview .magazine-cover {
+  background: linear-gradient(90deg, #101f4b, #28457d 3%, #1d3469 6%, #314f8c 10%, #243d77 63%, #192a53);
+  box-shadow: inset 0 0 0 1px #b1c6e742, 4px 5px 0 #d7c3a2, 5px 11px 0 #15274d,
+    0 26px 40px -12px #190b03bd;
+}
+
+@media (min-width: 701px) and (max-aspect-ratio: 4/3) {
+  #magazine-preview .magazine-reader { width: min(88vw, 990px); }
+}
+
+@media (max-width: 700px) {
+  #magazine-preview:not([hidden]) {
+    padding: 80px 0 42px;
+  }
+
+  #magazine-preview .magazine-reader {
+    width: min(89vw, 510px);
+    transform: none;
+  }
+
+  #magazine-preview .magazine-spread::before {
+    inset: -6px -7px -12px;
+    border-radius: 8px;
+  }
+
+  #magazine-preview .magazine-spread::after {
+    inset: 0 -3px -7px;
+    background: repeating-linear-gradient(0deg, #bd9f7a 0 1px, #f1dfc1 1px 3px);
+    border-radius: 4px;
+  }
+
+  #magazine-preview .magazine-left,
+  #magazine-preview .magazine-right {
+    min-height: 0;
+    padding: clamp(16px, 5vw, 26px);
+    background: linear-gradient(90deg, #e8d5b4, #fff8ea 9%, #fdf3de 91%, #e8d5b4);
+    clip-path: none;
+    gap: 14px;
+  }
+
+  #magazine-preview .magazine-left {
+    border-radius: 4px 4px 0 0;
+    padding-bottom: 6px;
+  }
+
+  #magazine-preview .magazine-right {
+    border-radius: 0 0 4px 4px;
+  }
+
+  #magazine-preview .magazine-left::after,
+  #magazine-preview .magazine-right::after {
+    content: none;
+  }
+
+  #magazine-preview .magazine-reader .magazine-left .magazine-title {
+    font-size: clamp(24px, 7.4vw, 37px);
+  }
+
+  #magazine-preview .magazine-reader .magazine-right h1 {
+    font-size: clamp(25px, 7.6vw, 36px);
+  }
+
+  #magazine-preview .magazine-reader .magazine-edition {
+    font-size: 9px;
+    letter-spacing: .11em;
+    margin-top: 7px;
+  }
+
+  #magazine-preview .magazine-left img {
+    width: clamp(54px, 17vw, 79px);
+    border-width: 3px;
+    flex-shrink: 0;
+  }
+
+  #magazine-preview .magazine-contents button {
+    font-size: clamp(17px, 4.7vw, 21px);
+    padding: 10px 0;
+  }
+
+  #magazine-preview .magazine-nav {
+    gap: 0;
+    font-size: clamp(12px, 3.35vw, 14px);
+  }
+
+  #magazine-preview .magazine-nav button {
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #magazine-preview .opening-cover .magazine-spread::before,
+  #magazine-preview .opening-cover .magazine-spread::after {
+    animation: none;
+  }
+}
