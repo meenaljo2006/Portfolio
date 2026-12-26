@@ -1,0 +1,24 @@
+function StudioHeader({ isOpen, onToggle }) {
+  return (
+    <header className="studio-header">
+      <span className="studio-logo">
+        MEENAL<span>.</span>
+      </span>
+
+      <span className="edition-name">THE PERSONAL EDITION</span>
+
+      <button
+        type="button"
+        className="magazine-button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls="magazine-preview"
+      >
+        {isOpen ? 'Close magazine' : 'Open magazine'}
+        <span className="book-icon" aria-hidden="true" />
+      </button>
+    </header>
+  )
+}
+
+export default StudioHeader
