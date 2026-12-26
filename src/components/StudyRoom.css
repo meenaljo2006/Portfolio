@@ -406,3 +406,59 @@
       scale(var(--book-scale));
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .study-enter .study-kicker,
+  .study-enter .study-intro h1,
+  .study-enter .study-description,
+  .study-enter .room-list h2,
+  .study-enter .room-card {
+    animation: study-rise 720ms ease-out backwards;
+  }
+
+  .study-enter .study-intro h1 {
+    animation-delay: 160ms;
+  }
+
+  .study-enter .study-description {
+    animation-delay: 340ms;
+  }
+
+  .study-enter .study-room {
+    animation: study-room-in 920ms ease-out 860ms backwards;
+  }
+
+  .study-enter .room-list h2 {
+    animation-delay: 1680ms;
+  }
+
+  .study-enter .room-card:nth-of-type(1) { animation-delay: 1860ms; }
+  .study-enter .room-card:nth-of-type(2) { animation-delay: 1960ms; }
+  .study-enter .room-card:nth-of-type(3) { animation-delay: 2060ms; }
+  .study-enter .room-card:nth-of-type(4) { animation-delay: 2160ms; }
+  .study-enter .room-card:nth-of-type(5) { animation-delay: 2260ms; }
+
+  @keyframes study-rise {
+    from {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes study-room-in {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

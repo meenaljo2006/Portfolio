@@ -1,3 +1,8 @@
+/**
+ * Displays the interactive study room and its object list.
+ * Lets visitors explore the room and open a chapter by selecting an object.
+ */
+
 import { useLayoutEffect, useRef, useState } from 'react'
 import roomImage from '../assets/study-diorama-transparent.webp'
 import portrait from '../assets/meenal.webp'
@@ -44,7 +49,6 @@ function StudyRoom({ onSelect }) {
     if (!event.isPrimary) return
     suppressClick.current = false
 
-    // Keep native touch scrolling and regular clicks at the full-room view.
     if (zoom <= MIN_ZOOM || event.pointerType !== 'mouse' || event.button !== 0) return
 
     const box = event.currentTarget
@@ -58,7 +62,6 @@ function StudyRoom({ onSelect }) {
       moved: false,
     }
 
-    // Capture on the original pin so a normal click can still open its chapter.
     if (pin) {
       pin.setPointerCapture(event.pointerId)
     } else {
@@ -94,7 +97,6 @@ function StudyRoom({ onSelect }) {
   }
 
   function preventDragClick(event) {
-    // A drag ending on a pin must not open it. Keep keyboard clicks working.
     if (!suppressClick.current || event.detail === 0) return
     suppressClick.current = false
     event.preventDefault()
@@ -105,7 +107,6 @@ function StudyRoom({ onSelect }) {
     const box = viewport.current
     if (!box || next === zoom) return
 
-    // Keep the current view centered on the same part of the room.
     center.current = {
       x: (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth,
       y: (box.scrollTop + box.clientHeight / 2) / box.scrollHeight,

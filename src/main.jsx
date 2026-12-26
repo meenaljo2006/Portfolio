@@ -1,3 +1,8 @@
+/**
+ * Entry point for the portfolio.
+ * Mounts the React app into the page.
+ */
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

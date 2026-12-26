@@ -88,7 +88,7 @@
 
 #magazine-preview h1 {
   font-family: var(--font-heading);
-  color: var(--amber);
+  /* color: var(--amber); */
 }
 
 @media (max-width: 540px) {

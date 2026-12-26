@@ -115,7 +115,6 @@
   box-shadow: 0 2px 2px #0b101c70;
 }
 
-/* Reveal the binding only once the front cover starts moving. */
 #magazine-preview .opening-cover .magazine-spread::before,
 #magazine-preview .opening-cover .magazine-spread::after {
   animation: desk-binding var(--turn-time) ease-in-out both;

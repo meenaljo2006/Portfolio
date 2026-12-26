@@ -1,20 +1,27 @@
+/**
+ * Controls the transition between the study room and the magazine.
+ * Tracks the selected chapter and handles the zoom into the blue book.
+ */
+
 import { useRef, useState } from 'react'
 import StudioHeader from './components/StudioHeader'
 import StudyRoom from './components/StudyRoom'
-import Magazine from './components/Magazine'
+import Magazine from './components/MagazineDiary'
 import './App.css'
 
+const indexPage = 'Inside this edition.'
+const linkedinUrl = 'https://www.linkedin.com/in/meenaljoshi2006/'
 
 function App() {
   const [page, setPage] = useState(null)
-  const isOpen = page !== null
-
-  const mainRef = useRef(null)
+  const [playIntro, setPlayIntro] = useState(true)
   const [camera, setCamera] = useState(null)
-  const indexPage = 'Inside this edition.'
+  const mainRef = useRef(null)
+  const isOpen = page !== null
 
   function openPage(nextPage) {
     if (camera) return
+    setPlayIntro(false)
 
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -25,6 +32,7 @@ function App() {
 
     if (nextPage !== indexPage || reduceMotion || !viewport || !scene) {
       setPage(nextPage)
+      window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
 
@@ -33,7 +41,7 @@ function App() {
     const view = viewport.getBoundingClientRect()
     const room = scene.getBoundingClientRect()
 
-    // Blue book ka center, poori room image ke relative
+    // Blue book's center relative to the room image.
     const bookX = room.left + room.width * 0.80
     const bookY = room.top + room.height * 0.67
 
@@ -57,15 +65,6 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
-  const previews = {
-    'Inside this edition.': 'About me · Projects · Learnings',
-    'About me': 'I’m Meenal Joshi, a Computer Science student exploring data science and AI.',
-    Projects: 'E-commerce Delivery Intelligence and DevOnboard.ai',
-    Learnings: 'Why I trained my delivery model on older orders and tested it on newer ones.',
-    Education: 'Computer Science and Engineering · Data Science and AI',
-    Connect: 'Find me on GitHub: @meenaljo2006',
-  }
-
   return (
     <>
       <StudioHeader
@@ -78,7 +77,7 @@ function App() {
 
       <main
         ref={mainRef}
-        className={camera ? 'zooming-to-book' : undefined}
+        className={camera ? 'zooming-to-book' : playIntro && !isOpen ? 'study-enter' : undefined}
         style={camera ?? undefined}
         onAnimationEnd={finishZoom}
       >
@@ -86,7 +85,11 @@ function App() {
 
         <section id="magazine-preview" hidden={!isOpen}>
           {isOpen && (
-            <Magazine page={page} onSelect={setPage} previews={previews} />
+            <Magazine
+              page={page}
+              onSelect={setPage}
+              linkedinUrl={linkedinUrl}
+            />
           )}
         </section>
       </main>
@@ -103,18 +106,14 @@ function App() {
               >
                 GitHub
               </a>
-
               <a
-                href="PASTE_YOUR_LINKEDIN_PROFILE_URL_HERE"
+                href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 LinkedIn
               </a>
             </nav>
-
-            
-            
           </div>
         </footer>
       )}

@@ -1,3 +1,8 @@
+/**
+ * Displays the portfolio header and the magazine toggle.
+ * Lets visitors open the magazine or return to the study room.
+ */
+
 function StudioHeader({ isOpen, onToggle }) {
   return (
     <header className="studio-header">
