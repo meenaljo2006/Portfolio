@@ -1,0 +1,420 @@
+#magazine-preview .edition-reader .ed-window > .ed-work {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0;
+  padding: clamp(12px, 4cqh, 28px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(12px, 3.6cqh, 24px);
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: left;
+}
+
+#magazine-preview .ed-work h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(30px, min(10.2cqw, 9cqh), 56px)/1.06 var(--serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+#magazine-preview .ed-work[data-project="delivery"] h2 {
+  font-size: clamp(27px, min(8.2cqw, 7.4cqh), 45px);
+}
+
+#magazine-preview .ed-work h2:focus { outline: none; }
+#magazine-preview .ed-work h2 span { color: #bc3827; }
+#magazine-preview .ed-work h2 em { color: var(--blue); }
+
+#magazine-preview .ed-work .work-preview {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: clamp(12px, 3.5cqw, 22px);
+  border: 4px solid #d9d6cc;
+  border-radius: 4px;
+  background: #16253f;
+  color: #f2f5fc;
+  box-shadow: 2px 5px 12px #26261924;
+  font: 400 clamp(13px, 3.1cqw, 16px)/1.4 var(--sans);
+}
+
+#magazine-preview .ed-work figcaption,
+#magazine-preview .ed-work .work-totals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(12px, 2.7cqw, 14px);
+}
+
+#magazine-preview .ed-work figcaption {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffffff35;
+  font-weight: 600;
+}
+
+#magazine-preview .ed-work .work-preview p { margin: 0; }
+
+/* DevOnboard.ai */
+.ed-work .work-dots {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e7c07d;
+  box-shadow: 14px 0 #aabaca, 28px 0 #7dad92;
+}
+
+.ed-work .work-repo-layout {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 4cqw;
+  align-items: center;
+}
+
+.ed-work .work-tree {
+  border-right: 1px solid #ffffff35;
+  color: #bfcce4;
+  font: 400 clamp(12px, 2.8cqw, 15px)/1.85 monospace;
+  white-space: nowrap;
+}
+
+#magazine-preview .ed-work .work-query p {
+  background: #2b3c56;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 3px;
+}
+
+.ed-work .work-query span { color: #c2d7eb; }
+.ed-work .work-query code { color: #a9e5c8; font: inherit; font-family: monospace; }
+
+/* NagarDrishti */
+#magazine-preview .ed-work .work-complaint {
+  background: #eae7de;
+  color: #203e35;
+  padding: 0;
+}
+
+#magazine-preview .ed-work .work-complaint figcaption {
+  background: #19584c;
+  padding: 11px 15px;
+  color: #fff;
+  border: 0;
+}
+
+.ed-work .work-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(12px, 3.5cqw, 20px);
+}
+
+.ed-work .work-messages p {
+  box-sizing: border-box;
+  max-width: 88%;
+  padding: 9px 12px;
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 2px 8px 8px;
+  box-shadow: 0 1px 2px #3332;
+}
+
+.ed-work .work-messages p:first-child {
+  align-self: flex-end;
+  background: #d4efcc;
+  border-radius: 8px 2px 8px 8px;
+}
+
+/* E-Commerce Delivery Intelligence */
+#magazine-preview .ed-work .work-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.ed-work .work-metric strong {
+  color: #f2bd7e;
+  font: 400 clamp(28px, 8cqw, 44px)/1 var(--serif);
+}
+
+.ed-work .work-track {
+  height: 10px;
+  display: flex;
+  justify-content: flex-end;
+  background: #93bad8;
+}
+
+.ed-work .work-track span { width: 6.78%; background: #f2bd7e; }
+.ed-work .work-totals { color: #c6e4fd; margin-top: 10px; }
+.ed-work .work-totals span:last-child { color: #f2bd7e; }
+
+/* Shared project copy, tools and links */
+#magazine-preview .ed-work .work-summary {
+  margin: 10px;
+  color: #464840;
+  text-align: justify;
+  font: 400 clamp(15px, min(3.5cqw, 3.25cqh), 19px)/1.5 var(--sans);
+}
+
+#magazine-preview .ed-work .work-tags,
+#magazine-preview .ed-work .work-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#magazine-preview .ed-work .work-tags li {
+  padding: 4px 9px;
+  font: 400 clamp(12px, 2.8cqw, 15px)/1.3 var(--sans);
+  color: #3c403b;
+  border: 1px solid #b6b2a5;
+}
+
+#magazine-preview .ed-work .work-links { gap: 22px; }
+#magazine-preview .ed-work .work-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 5px;
+  font: 600 15px/1.4 var(--sans);
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+
+@container (max-width: 365px) {
+  .ed-work .work-tree { display: none; }
+  .ed-work .work-repo-layout { display: block; }
+  #magazine-preview .edition-reader .ed-window > .ed-work {
+    padding: 12px 0;
+    gap: 14px;
+  }
+  #magazine-preview .ed-work .work-links a { min-height: 42px; }
+}
+
+@container (max-height: 500px) {
+  #magazine-preview .edition-reader .ed-window > .ed-work {
+    gap: 10px;
+    padding: 10px 0;
+  }
+  #magazine-preview .ed-work .work-summary { font-size: 14px; line-height: 1.4; }
+  #magazine-preview .ed-work .work-preview { padding: 10px 12px; }
+  #magazine-preview .ed-work .work-complaint { padding: 0; }
+  .ed-work .work-messages { padding: 10px; gap: 7px; }
+}
+
+/* Project: title, subtitle, repository preview, summary and tech table. */
+#magazine-preview .edition-reader .ed-window > .ed-work {
+  gap: clamp(10px, 8cqh, 16px);
+  padding: clamp(6px, 1.5cqh, 12px) 0;
+}
+
+#magazine-preview .ed-work h2,
+#magazine-preview .ed-work .work-subtitle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+#magazine-preview .ed-work h2::after,
+#magazine-preview .ed-work .work-subtitle::before,
+#magazine-preview .ed-work .work-subtitle::after {
+  content: none;
+}
+
+#magazine-preview .ed-work .work-subtitle {
+  margin: -4px 0 2px;
+  color: var(--ink);
+  font: 400 clamp(21px, min(5.3cqw, 4.6cqh), 32px)/1.16 var(--serif);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+#magazine-preview .ed-work .work-subtitle em { color: var(--blue); }
+
+#magazine-preview .ed-work .work-repository {
+  padding: clamp(10px, 2.5cqh, 16px) clamp(12px, 3.2cqw, 19px);
+  border-width: 3px;
+  font-size: clamp(13px, min(2.9cqw, 2.55cqh), 16px);
+}
+
+#magazine-preview .ed-work .work-repository .work-tree {
+  font: 400 clamp(12px, 2.55cqw, 14px)/1.8 monospace;
+}
+
+#magazine-preview .ed-work .work-repository .work-repo-layout {
+  margin-top: 11px;
+  gap: 3.5cqw;
+}
+
+#magazine-preview .ed-work .work-repository .work-query p {
+  margin: 7px 0;
+  padding: 7px 10px;
+  color: #d9e1ed;
+}
+
+#magazine-preview .ed-work .work-repository .work-query span { color: #f2f5fc; }
+#magazine-preview .ed-work .work-repository .work-query code {
+  background: #2b3c56;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: .9em;
+}
+
+#magazine-preview .ed-work .work-summary {
+  font: 400 clamp(14px, min(3.25cqw, 2.9cqh), 18px)/1.45 var(--sans);
+}
+
+#magazine-preview .ed-work .work-tech {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--ink);
+  font: 400 clamp(13px, min(3cqw, 2.7cqh), 17px)/1.35 var(--sans);
+  border-top: 1px solid var(--rule);
+}
+
+#magazine-preview .ed-work .work-tech th,
+#magazine-preview .ed-work .work-tech td {
+  padding: clamp(5px, 1.15cqh, 8px) 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+#magazine-preview .ed-work .work-tech th {
+  width: 28%;
+  padding-right: 8px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+@container (max-width: 415px) {
+  #magazine-preview .ed-work .work-tech th { width: 33%; }
+  #magazine-preview .ed-work .work-tech td { overflow-wrap: anywhere; }
+}
+
+@container (max-height: 570px) {
+  #magazine-preview .edition-reader .ed-window > .ed-work {
+    gap: 9px;
+    padding: 4px 0;
+  }
+  #magazine-preview .ed-work h2 {
+    font-size: clamp(30px, min(9.5cqw, 8.3cqh), 45px);
+  }
+  #magazine-preview .ed-work .work-repository { padding: 9px 12px; }
+  #magazine-preview .ed-work .work-repository figcaption { padding-bottom: 6px; }
+  #magazine-preview .ed-work .work-repository .work-repo-layout { margin-top: 8px; }
+  #magazine-preview .ed-work .work-tech th,
+  #magazine-preview .ed-work .work-tech td { padding-block: 4px; }
+  #magazine-preview .ed-work .work-links a { min-height: 32px; }
+}
+
+#magazine-preview .ed-work .work-links {
+  gap: 0;
+}
+
+#magazine-preview .ed-work .work-links a {
+  text-decoration: none;
+  gap: 6px;
+}
+
+#magazine-preview .ed-work .work-links a + a {
+  margin-left: 16px;
+  padding-left: 16px;
+  position: relative;
+}
+
+#magazine-preview .ed-work .work-links a + a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 16px;
+  border-left: 1px solid var(--rule);
+}
+
+#magazine-preview .ed-work .work-links a span {
+  font-size: 14px;
+  transition: transform .18s ease;
+}
+
+#magazine-preview .ed-work .work-links a:hover span {
+  transform: translate(2px, -2px);
+}
+
+#magazine-preview .ed-work .work-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#magazine-preview .ed-work .work-heading h2 {
+  flex: 1;
+  min-width: 0;
+}
+
+#magazine-preview .ed-work .work-heading .work-links {
+  flex-shrink: 0;
+  gap: 0;
+  margin-top: 5px;
+}
+
+#magazine-preview .ed-work .work-heading .work-links a {
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 28px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#magazine-preview .ed-work .work-heading .work-links a + a {
+  margin-left: 10px;
+  padding-left: 10px;
+}
+
+#magazine-preview .ed-work .work-heading .work-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#magazine-preview .ed-work .work-tech tr:last-child,
+#magazine-preview .ed-work .work-tech tr:last-child > * {
+  border-bottom: none;
+}
+
+@container (max-width: 480px) {
+  #magazine-preview .ed-work .work-heading {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #magazine-preview .ed-work .work-heading .work-links {
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+
+  #magazine-preview .ed-work .work-heading .work-links a {
+    font-size: 12px;
+  }
+
+  #magazine-preview .ed-work .work-heading:has(a + a) h2 {
+    font-size: clamp(22px, 9cqw, 36px);
+  }
+}

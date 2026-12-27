@@ -10,6 +10,7 @@ import './Magazine.css'
 import './MagazineDesk.css'
 import './MagazineFlip.css'
 import './MagazineDiary.css'
+import SelectedWork, { projectStories } from './SelectedWork'
 
 const chapters = [
   { key: 'Inside this edition.', title: 'Contents' },
@@ -139,21 +140,7 @@ const stories = {
       tools: 'Git · GitHub · Postman · Jupyter Notebook · VS Code',
     }
   ],
-  Projects: [
-    {
-      kicker: 'E-commerce Delivery Intelligence',
-      heading: 'Will this order arrive late?',
-      lead: 'I explored 96,395 orders from the Olist dataset.',
-      body: 'I compared models on later orders, built a Power BI dashboard and made a Streamlit prototype to explore delay risk.',
-    },
-    {
-      kicker: 'DevOnboard.ai',
-      heading: 'Where do I start in this repo?',
-      lead: 'A tool for asking questions about a GitHub repository in plain English.',
-      body: 'I worked with retrieval-augmented generation and a vector database to find relevant code before generating an answer.',
-      link: 'GitHub profile',
-    },
-  ],
+  Projects: projectStories,
   Experience: [
     {
       heading: 'Experience.',
@@ -250,6 +237,10 @@ function buildPages({ mobile, probe, linkedinUrl, learningUrl }) {
   chapters.slice(1).forEach((chapter, i) => {
     const chapterNumber = i + 1
     stories[chapter.key].forEach((story, part) => {
+      if (story.visual) {
+        pages.push({ kind: 'story', chapter: chapterNumber, part, start: 0, story })
+        return
+      }
       const text = story.body || ''
       const links = linksFor(chapter, story, linkedinUrl, learningUrl)
       let start = 0
@@ -282,20 +273,18 @@ function buildPages({ mobile, probe, linkedinUrl, learningUrl }) {
   })
 
   if (!mobile && pages.length % 2) {
-    pages.push({
-      kind: 'end',
-      chapter: chapters.length - 1,
-      part: -1,
-      start: 0,
-    })
+    const last = pages[pages.length - 1]
+    pages.push({ kind: 'end', chapter: last.chapter, part: -1, start: 0 })
   }
   
-    
   return pages
 }
 
 function Article({ leaf, headingRef }) {
   const { story, continued, body, links } = leaf
+  if (story.visual) {
+    return <SelectedWork project={story} headingRef={headingRef} />
+  }
   return (
     <article className={'ed-story' + (continued ? ' ed-continued' : '')}>
       {story.kicker && <p className="ed-kicker">{story.kicker}</p>}
