@@ -110,14 +110,8 @@ const stories = {
     {
       kicker: 'A little about me',
       heading: 'I’m Meenal Joshi.',
-      lead: 'I’m a computer science student exploring data science and AI.',
-      body: 'I started this magazine to keep the small discoveries that usually get lost between a notebook and a finished project.',
-    },
-    {
-      kicker: 'My approach',
-      heading: 'What changed my mind?',
-      lead: 'That’s the question I like to ask after a project.',
-      body: 'A delivery model taught me to look at the dates in my data before comparing scores. The learning edit is where I write down decisions like that.',
+      lead: 'I’m a Computer Science & Engineering Student.',
+      body: 'I started this magazine to keep the small discoveries that usually get lost between a notebook and a finished project.\n\nMy interest in software development led me to build full-stack web applications with the MERN stack, create REST APIs, and manage databases.\n\nMore recently, I’ve been exploring data analytics, machine learning, and AI through hands-on projects.\n\nI enjoy solving problems and turning ideas into something people can use.\n\nAlways curious to learn, build, and improve. 🚀',
     },
   ],
   Education: [
