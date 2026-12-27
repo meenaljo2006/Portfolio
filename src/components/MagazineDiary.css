@@ -404,6 +404,23 @@
   min-height: 54px;
 }
 
+#magazine-preview .edition-reader .ed-contents button {
+  padding-block: 10px;
+  min-height: 44px;
+}
+
+#magazine-preview .edition-reader .ed-entry strong {
+  font-size: clamp(19px, 4.5cqw, 25px);
+}
+
+#magazine-preview .edition-reader .ed-entry small {
+  font-size: clamp(12px, 2.4cqw, 14px);
+}
+
+#magazine-preview .edition-reader .ed-arrow {
+  font-size: 1.1em;
+}
+
 @media (max-width: 700px) {
   #magazine-preview .edition-reader {
     width: min(90vw, 510px);
@@ -511,4 +528,41 @@
 
 #magazine-preview .edition-reader .ed-masthead:focus {
   outline: none;
+}
+
+.edition-reader .ed-education {
+  width: 100%;
+}
+
+.ed-education .ed-qualification + .ed-qualification {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.ed-education .ed-qualification-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.ed-education .ed-qualification-title strong {
+  color: var(--ink);
+  font-size: clamp(17px, 3.6cqw, 21px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ed-education .ed-qualification-title span {
+  color: var(--blue);
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.edition-reader .ed-lead + .ed-education {
+  margin-top: 28px;
 }

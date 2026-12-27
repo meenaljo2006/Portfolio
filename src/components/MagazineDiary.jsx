@@ -16,6 +16,7 @@ const chapters = [
   { key: 'About me', title: 'Behind the pages', description: 'Get to know me' },
   { key: 'Education', title: 'Education & skills', description: 'My academic background and toolkit' },
   { key: 'Projects', title: 'Selected work', description: 'Projects and practical explorations' },
+  { key: 'Experience', title: 'Experience', description: 'Roles and responsibilities' },
   { key: 'Learnings', title: 'Learnings', description: 'What I learned, what I tried' },
   { key: 'Connect', title: "Let’s connect", description: 'Contact and professional links' },
 ]
@@ -103,8 +104,6 @@ function ExternalLink({ href, children }) {
   )
 }
 
-// Write each note as a plain-text story. Long bodies flow to more pages.
-// Add another story inside Learnings for a new entry; no new chapter is needed.
 const stories = {
   'About me': [
     {
@@ -116,10 +115,15 @@ const stories = {
   ],
   Education: [
     {
-      kicker: 'B.Tech · Computer Science and Engineering',
-      heading: 'SRM University Delhi-NCR',
-      lead: 'Sonepat, India',
-      body: 'My specialization is Data Science and Artificial Intelligence. I’m interested in how the choices we make about data shape a model’s predictions.',
+      kicker: 'Academic background',
+      heading: 'Education.',
+      layout: 'education',
+      lead: 'My academic journey so far.',
+      body: [
+        'B.Tech in Computer Science and Engineering · 2023–2027\nSpecialization in Data Science and Artificial Intelligence\nSRM University Delhi-NCR, Sonepat, Haryana, India\nCGPA: 8.91/10',
+        'Senior Secondary (Class XII) · 2022–2023\nSt. Froebel Sr. Sec. School · 90%',
+        'Secondary (Class X) · 2020–2021\nSt. Froebel Sr. Sec. School · 91%',
+      ].join('\n\n'),
     },
     {
       kicker: 'My toolkit',
@@ -141,6 +145,12 @@ const stories = {
       lead: 'A tool for asking questions about a GitHub repository in plain English.',
       body: 'I worked with retrieval-augmented generation and a vector database to find relevant code before generating an answer.',
       link: 'GitHub profile',
+    },
+  ],
+  Experience: [
+    {
+      heading: 'Experience.',
+      body: '',
     },
   ],
   Learnings: [
@@ -189,8 +199,6 @@ function linksFor(chapter, story, linkedinUrl, learningUrl) {
   return links
 }
 
-// Find the longest fitting prefix, then prefer a natural word boundary.
-// Slice the rest from the same offset so no text is lost.
 function fitPrefix(text, fits) {
   if (!text || fits(text)) return text.length
   const chars = Array.from(text)
@@ -264,11 +272,18 @@ function buildPages({ mobile, probe, linkedinUrl, learningUrl }) {
         if (start === text.length && page.links === links) break
       } while (true)
     })
-
-    if (!mobile && pages.length % 2) {
-      pages.push({ kind: 'end', chapter: chapterNumber, part: -1, start: 0 })
-    }
   })
+
+  if (!mobile && pages.length % 2) {
+    pages.push({
+      kind: 'end',
+      chapter: chapters.length - 1,
+      part: -1,
+      start: 0,
+    })
+  }
+  
+    
   return pages
 }
 
@@ -281,7 +296,26 @@ function Article({ leaf, headingRef }) {
         {story.heading}
       </h2>
       {!continued && story.lead && <p className="ed-lead">{story.lead}</p>}
-      {body && <p className="ed-body">{body}</p>}
+      {body && (story.layout === 'education' ? (
+        <div className="ed-body ed-education">
+          {body.split('\n\n').map(entry => {
+            const [firstLine, ...details] = entry.split('\n')
+            const [title, years] = firstLine.split(' · ')
+
+            return (
+              <section key={firstLine} className="ed-qualification">
+                <div className="ed-qualification-title">
+                  <strong>{title}</strong>
+                  <span>{years}</span>
+                </div>
+                <div>{details.join('\n')}</div>
+              </section>
+            )
+          })}
+        </div>
+      ) : (
+        <p className="ed-body">{body}</p>
+      ))}
       {links.map(link => (
         <ExternalLink key={link.href} href={link.href}>{link.text}</ExternalLink>
       ))}
@@ -376,7 +410,7 @@ function DiaryPage({ leaf, pages, index, mobile, controls, copy, headingRef, goT
         {leaf.kind === 'story' && <Article leaf={leaf} headingRef={titleRef} />}
         {leaf.kind === 'end' && (
           <div className="ed-end">
-            <button type="button" disabled={locked} onClick={() => goTo(index + 1)}>
+            <button type="button" disabled={locked} onClick={() => goTo(0)}>
               {chapters[leaf.chapter + 1]?.title || 'Back to contents'} →
             </button>
           </div>
