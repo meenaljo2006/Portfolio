@@ -493,7 +493,6 @@
     font-size: clamp(12px, 3.7vw, 14px);
   }
 
-  /* The outgoing page lifts away to expose the next page underneath. */
   #magazine-preview .edition-reader .flip-sheet {
     grid-area: 1 / 1 / 2 / 2;
     inset: 0;
@@ -565,4 +564,107 @@
 
 .edition-reader .ed-lead + .ed-education {
   margin-top: 28px;
+}
+
+.edition-reader .ed-heading em {
+  color: var(--blue);
+}
+
+.edition-reader .ed-shelf {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.ed-shelf ul {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  padding: 0 0 7px;
+  border-bottom: 5px solid #71462b;
+}
+
+.ed-shelf li {
+  --cloth: #274266;
+  --type: #f9f0d9;
+  --bands: #ceb995;
+  position: relative;
+  padding: 9px 8%;
+  border-radius: 4px 6px 6px 4px;
+  background: linear-gradient(90deg, #0002, transparent 6%, transparent 94%, #0003),
+              var(--cloth);
+  color: var(--type);
+  box-shadow: inset 0 2px #ffffff22, inset 0 -2px #0002,
+              1px 2px 3px #3c240a33;
+}
+
+.ed-shelf li::before,
+.ed-shelf li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  border-inline: 1px solid var(--bands);
+}
+
+.ed-shelf li::before { left: 3%; }
+.ed-shelf li::after { right: 3%; }
+
+.ed-shelf li:nth-child(1) {
+  --cloth: #873f30;
+  margin-inline: 7% 4%;
+}
+
+.ed-shelf li:nth-child(2) {
+  margin-inline: 2% 7%;
+}
+
+.ed-shelf li:nth-child(3) {
+  --cloth: #c9b184;
+  --type: #302618;
+  --bands: #6e5129;
+  margin-inline: 5% 2%;
+}
+
+.ed-shelf li:nth-child(4) { --cloth: #36534c; }
+
+.ed-shelf li:nth-child(5) {
+  --cloth: #403e60;
+  margin-inline: 4% 2%;
+}
+
+.ed-shelf li:nth-child(6) {
+  --cloth: #73482d;
+  margin-inline: 2% 4%;
+}
+
+.ed-shelf li strong {
+  display: block;
+  font: 400 clamp(18px, 3.7cqw, 22px)/1.15 var(--serif);
+  margin-bottom: 3px;
+}
+
+.ed-shelf li span {
+  display: block;
+  font: 400 clamp(13px, 2.6cqw, 15px)/1.35 var(--sans);
+}
+
+.ed-shelf p {
+  margin: 16px 0 0;
+  color: #52534d;
+  font: 400 14px/1.45 var(--sans);
+}
+
+.ed-shelf p strong {
+  color: var(--blue);
+  margin-right: 6px;
+}
+
+@container (max-width: 420px) or (max-height: 560px) {
+  .edition-reader .ed-shelf { margin-top: 12px; }
+  .ed-shelf ul { gap: 3px; }
+  .ed-shelf ul li { margin-inline: 0; padding-block: 5px; }
+  .ed-shelf li strong { font-size: 17px; margin-bottom: 2px; }
+  .ed-shelf li span, .ed-shelf p { font-size: 13px; }
+  .ed-shelf p { margin-top: 10px; }
 }

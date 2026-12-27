@@ -126,11 +126,18 @@ const stories = {
       ].join('\n\n'),
     },
     {
-      kicker: 'My toolkit',
-      heading: 'From data to a dashboard.',
-      lead: 'SQL, Python, pandas and Power BI',
-      body: 'I use SQL to explore data, Python to test ideas and Power BI to make the results easier to read. I’m building this portfolio in React.',
-    },
+      heading: 'On my',
+      accent: 'shelf.',
+      books: [
+        ['Languages', 'Java · Python · JavaScript'],
+        ['Web development', 'HTML · CSS · React.js · Node.js · Express.js'],
+        ['Data analytics', 'SQL · pandas · NumPy · Matplotlib · Power BI'],
+        ['Machine learning', 'scikit-learn · Regression · Classification · Feature engineering'],
+        ['AI applications', 'RAG · Embeddings · Semantic search · LLM API integration'],
+        ['Databases', 'MySQL · MongoDB'],
+      ],
+      tools: 'Git · GitHub · Postman · Jupyter Notebook · VS Code',
+    }
   ],
   Projects: [
     {
@@ -294,7 +301,22 @@ function Article({ leaf, headingRef }) {
       {story.kicker && <p className="ed-kicker">{story.kicker}</p>}
       <h2 className="ed-heading" tabIndex={-1} ref={headingRef}>
         {story.heading}
+        {story.accent && <> <em>{story.accent}</em></>}
       </h2>
+
+      {story.books && (
+        <div className="ed-shelf">
+          <ul aria-label="Technical skills">
+            {story.books.map(([title, skills]) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <span>{skills}</span>
+              </li>
+            ))}
+          </ul>
+          <p><strong>Tools</strong> {story.tools}</p>
+        </div>
+      )}
       {!continued && story.lead && <p className="ed-lead">{story.lead}</p>}
       {body && (story.layout === 'education' ? (
         <div className="ed-body ed-education">
