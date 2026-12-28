@@ -11,6 +11,8 @@ import './MagazineDesk.css'
 import './MagazineFlip.css'
 import './MagazineDiary.css'
 import SelectedWork, { projectStories } from './SelectedWork'
+import { experienceStories } from './experienceStories'
+import { learningStories } from './learningStories'
 
 const chapters = [
   { key: 'Inside this edition.', title: 'Contents' },
@@ -141,27 +143,8 @@ const stories = {
     }
   ],
   Projects: projectStories,
-  Experience: [
-    {
-      heading: 'Experience.',
-      body: '',
-    },
-  ],
-  Learnings: [
-    {
-      kicker: 'Model evaluation',
-      heading: 'Why I split by time.',
-      lead: 'I trained my delivery model on older orders and tested it on newer ones.',
-      body: 'A random split can mix past and future orders. I wanted to know how the model would handle orders it hadn’t seen yet, in the order they would actually arrive.',
-    },
-    {
-      kicker: 'A concrete example',
-      heading: 'What did I know then?',
-      lead: 'Imagine an order placed in July.',
-      body: 'When I calculate the seller’s delay rate, I should only count outcomes already known when that order was placed. An August delivery would give the model a peek into the future.',
-      link: 'Learning reference',
-    },
-  ],
+  Experience: experienceStories,
+  Learnings: learningStories,
   Connect: [
     {
       kicker: 'A note from me',
@@ -179,6 +162,15 @@ const stories = {
 }
 
 function linksFor(chapter, story, linkedinUrl, learningUrl) {
+  if (chapter.key === 'Experience') {
+    return [
+      { href: story.repo, text: 'GitHub' },
+      { href: story.href, text: story.link },
+    ].filter((link, index) =>
+      link.href && link.text && (index === 0 || link.href !== story.repo)
+    )
+  }
+
   const links = []
   if (story.link) {
     const note = chapter.key === 'Learnings'
@@ -282,16 +274,63 @@ function buildPages({ mobile, probe, linkedinUrl, learningUrl }) {
 
 function Article({ leaf, headingRef }) {
   const { story, continued, body, links } = leaf
+  const isExperience = chapters[leaf.chapter]?.key === 'Experience'
+  const heading = (
+    <h2 className="ed-heading" tabIndex={-1} ref={headingRef}>
+      {story.heading}
+    </h2>
+  )
   if (story.visual) {
     return <SelectedWork project={story} headingRef={headingRef} />
   }
   return (
     <article className={'ed-story' + (continued ? ' ed-continued' : '')}>
       {story.kicker && <p className="ed-kicker">{story.kicker}</p>}
-      <h2 className="ed-heading" tabIndex={-1} ref={headingRef}>
-        {story.heading}
-        {story.accent && <> <em>{story.accent}</em></>}
-      </h2>
+      {isExperience && links.length > 0 ? (
+        <div className="ed-experience-heading">
+          {heading}
+          <div className="ed-experience-links">
+            {links.map(link => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.text}
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : heading}
+
+      {!continued && story.lead && <p className="ed-lead">{story.lead}</p>}
+      {story.certificates && (
+        <div className="ed-body ed-education ed-certificates">
+          {story.certificates.map(cert => (
+            <section key={cert.href} className="ed-qualification">
+              <div className="ed-qualification-title">
+                <strong>{cert.title}</strong>
+                <span>{cert.date}</span>
+              </div>
+
+              <div className="ed-certificate-meta">
+                <span>{cert.issuer}</span>
+                {cert.href && (
+                  <a
+                    href={cert.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View certificate for ${cert.title}`}
+                  >
+                    View certificate
+                  </a>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
 
       {story.books && (
         <div className="ed-shelf">
@@ -306,7 +345,7 @@ function Article({ leaf, headingRef }) {
           <p><strong>Tools</strong> {story.tools}</p>
         </div>
       )}
-      {!continued && story.lead && <p className="ed-lead">{story.lead}</p>}
+      
       {body && (story.layout === 'education' ? (
         <div className="ed-body ed-education">
           {body.split('\n\n').map(entry => {
@@ -327,7 +366,7 @@ function Article({ leaf, headingRef }) {
       ) : (
         <p className="ed-body">{body}</p>
       ))}
-      {links.map(link => (
+      {!isExperience && links.map(link => (
         <ExternalLink key={link.href} href={link.href}>{link.text}</ExternalLink>
       ))}
     </article>
