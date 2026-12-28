@@ -13,6 +13,7 @@ import './MagazineDiary.css'
 import SelectedWork, { projectStories } from './SelectedWork'
 import { experienceStories } from './experienceStories'
 import { learningStories } from './learningStories'
+import { ConnectPage, appendConnectPages } from './ConnectPages'
 
 const chapters = [
   { key: 'Inside this edition.', title: 'Contents' },
@@ -145,20 +146,6 @@ const stories = {
   Projects: projectStories,
   Experience: experienceStories,
   Learnings: learningStories,
-  Connect: [
-    {
-      kicker: 'A note from me',
-      heading: 'Let’s connect.',
-      lead: 'Have a question about a project or a learning note?',
-      body: 'I’d love to hear which part caught your attention and what you would try differently.',
-    },
-    {
-      kicker: 'Find me online',
-      heading: 'Meenal Joshi',
-      lead: 'Code, projects and experiments',
-      link: 'GitHub · @meenaljo2006',
-    },
-  ],
 }
 
 function linksFor(chapter, story, linkedinUrl, learningUrl) {
@@ -228,6 +215,10 @@ function buildPages({ mobile, probe, linkedinUrl, learningUrl }) {
 
   chapters.slice(1).forEach((chapter, i) => {
     const chapterNumber = i + 1
+    if (chapter.key === 'Connect') {
+      appendConnectPages(pages, chapterNumber, mobile)
+      return
+    }
     stories[chapter.key].forEach((story, part) => {
       if (story.visual) {
         pages.push({ kind: 'story', chapter: chapterNumber, part, start: 0, story })
@@ -438,7 +429,7 @@ function PageControls({ index, last, step, locked, goTo }) {
         Index
       </button>
       <button type="button" disabled={locked || index >= last} onClick={() => goTo(index + step)}>
-        Next
+        {index >= last ? 'End of edition' : 'Next'}
       </button>
     </nav>
   )
@@ -448,6 +439,20 @@ function DiaryPage({ leaf, pages, index, mobile, controls, copy, headingRef, goT
   const label = leaf.kind === 'opening' ? 'Vol. 01' : chapters[leaf.chapter].title
   const showNav = mobile || index % 2 === 1
   const titleRef = copy ? undefined : headingRef
+
+  if (leaf.kind === 'closing') {
+    return (
+      <ConnectPage
+        leaf={leaf}
+        index={index}
+        mobile={mobile}
+        locked={locked}
+        goTo={goTo}
+        headingRef={titleRef}
+        navigation={<PageControls {...controls} locked={locked} goTo={goTo} />}
+      />
+    )
+  }
 
   return (
     <>
